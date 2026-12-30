@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Pay | Home</title>
+<style>
+:root{--blue:#1769e8;--navy:#082451;--pale:#edf4ff;--ink:#17243a;--muted:#68778e}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:var(--ink);font-family:Arial,sans-serif}
+header{background:white;border-bottom:1px solid #e6edf7;position:sticky;top:0}
+nav{max-width:1050px;margin:auto;padding:15px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:var(--navy)}.logo span{color:var(--blue)}
+button{cursor:pointer;border:0;border-radius:11px;padding:12px 16px;font-weight:700}
+.primary{background:var(--blue);color:white}.light{background:var(--pale);color:var(--blue)}
+main{max-width:1050px;margin:25px auto;padding:0 18px}
+.hero{border-radius:23px;padding:30px;background:linear-gradient(125deg,#082451,#1769e8);color:white;display:grid;grid-template-columns:1.4fr .8fr;gap:18px;align-items:center}
+.tag{font-size:12px;letter-spacing:1.5px;color:#c7dcff;font-weight:bold}
+h1{font-size:clamp(32px,5vw,49px);margin:12px 0;line-height:1.05}.hero p{color:#e1ecff;line-height:1.6}
+.wallet{background:white;color:var(--ink);padding:20px;border-radius:18px;max-width:260px;width:100%;margin:auto}
+.wallet small{color:var(--muted)}.amount{font-size:28px;font-weight:900;margin:10px 0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick div{background:var(--pale);padding:12px;border-radius:10px;font-size:12px;font-weight:bold}
+h2{font-size:20px;margin:28px 0 14px}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.service,.card{background:white;border:1px solid #e5ebf4;border-radius:16px;padding:17px}
+.service{text-align:center}.ico{font-size:24px;background:var(--pale);width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin:0 auto 10px}
+.service b{font-size:13px}.service small{display:block;color:var(--muted);margin-top:5px}
+.card{margin-top:20px}.card p{font-size:14px;color:var(--muted);line-height:1.5}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}
+input{display:block;width:100%;padding:13px;border:1px solid #d8e1ef;border-radius:10px;margin:7px 0 13px;font-size:15px}
+label{font-size:13px;font-weight:bold}.notice{background:#fff7e6;border:1px solid #f2dfb4;color:#74520b;padding:13px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:18px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:680px){.hero{grid-template-columns:1fr;padding:23px}.wallet{display:none}.services{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><nav><div class="logo">NOVA <span>PAY</span></div><button class="light" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Account</button></nav></header>
+<main>
+<section class="hero"><div><div class="tag">SIMPLE • FAST • CONVENIENT</div><h1>Payments made<br>simple.</h1><p>Explore airtime, data and bill-payment services with Nova Pay. A clear, easy-to-use payment experience.</p><button style="background:white;color:#1257c5" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore services →</button></div>
+<div class="wallet"><small>Sample wallet balance</small><div class="amount">₦0.00</div><div class="quick"><div>📱<br>Airtime</div><div>📶<br>Data</div><div>💡<br>Electricity</div><div>🧾<br>Other bills</div></div><p style="font-size:11px;color:#68778e">Illustration only. No funds are held.</p></div></section>
+<h2 id="services">What would you like to do?</h2>
+<section class="services">
+<div class="service"><div class="ico">📱</div><b>Buy Airtime</b><small>Mobile top-ups</small></div>
+<div class="service"><div class="ico">📶</div><b>Buy Data</b><small>Data bundles</small></div>
+<div class="service"><div class="ico">💡</div><b>Electricity</b><small>Utility bills</small></div>
+<div class="service"><div class="ico">🧾</div><b>Other Bills</b><small>Bill payments</small></div>
+</section>
+<section class="card" id="account"><h2 style="margin-top:0">Your Nova Pay account</h2><p>Choose a screen to preview. This demo does not create an account or send/store your details.</p>
+<div class="tabs"><button class="primary" id="regTab" onclick="show('register')">Register</button><button class="light" id="loginTab" onclick="show('login')">Log in</button></div>
+<div id="register"><label>Display name</label><input placeholder="Your name (demo only)"><label>Email address</label><input type="email" placeholder="name@example.com"><label>Create password</label><input type="password" placeholder="Demo only — do not enter a real password"><button class="primary" onclick="demoMsg()">Preview registration</button></div>
+<div id="login" hidden><label>Email address</label><input type="email" placeholder="name@example.com"><label>Password</label><input type="password" placeholder="Demo only — do not enter a real password"><button class="primary" onclick="demoMsg()">Preview login</button></div>
+</section>
+<div class="notice"><b>Demo and safety notice:</b> This is a front-end preview only. It does not open real accounts, store personal information, hold money or process payments. A real financial service requires secure backend development, a suitable regulated payment partner, privacy and security review, and adult-led legal and compliance guidance. Never share a bank PIN, password or OTP.</div>
+</main><footer>© 2026 Nova Pay · Website design preview · Not a bank</footer>
+<script>
+function show(which){document.getElementById('register').hidden=which!=='register';document.getElementById('login').hidden=which!=='login';document.getElementById('regTab').className=which==='register'?'primary':'light';document.getElementById('loginTab').className=which==='login'?'primary':'light'}
+function demoMsg(){alert('Demo only: no account was created, and no information was sent or saved.')}
+</script></body></html>
